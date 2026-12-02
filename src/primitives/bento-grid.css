@@ -1,0 +1,52 @@
+/* ==========================================================================
+   [PRIMITIVES]: Asymmetric Bento Grid
+   Мета: Адаптивна 12-колонкова сітка для карток різного розміру з Container Queries.
+   Джерело: W3C CSS Grid + Container Queries
+   API: --bento-gap (1.25rem), --bento-cols (12)
+   ========================================================================== */
+
+@layer primitives {
+  .bento-grid {
+    --bento-gap: var(--space-lg, 1.25rem);
+    --bento-cols: 12;
+
+    display: grid;
+    grid-template-columns: repeat(var(--bento-cols), minmax(0, 1fr));
+    gap: var(--bento-gap);
+    align-items: stretch;
+
+    & > * {
+      container-type: inline-size;
+      min-inline-size: 0;
+    }
+  }
+
+  /* Асиметричні розміри карток (Desktop) */
+  .bento-hero {
+    grid-column: span 7;
+    grid-row: span 2;
+  }
+  .bento-side {
+    grid-column: span 5;
+  }
+  .bento-half {
+    grid-column: span 6;
+  }
+  .bento-third {
+    grid-column: span 4;
+  }
+  .bento-wide {
+    grid-column: span 12;
+  }
+
+  @media (max-width: 60rem) {
+    .bento-hero,
+    .bento-side,
+    .bento-half,
+    .bento-third,
+    .bento-wide {
+      grid-column: span 12;
+      grid-row: auto;
+    }
+  }
+}

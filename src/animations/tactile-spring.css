@@ -1,0 +1,44 @@
+/* ==========================================================================
+   [ANIMATIONS]: Tactile Spring Interaction
+   Мета: Фізичний пружинний відгук на hover/active за допомогою linear().
+   Джерело: Josh W. Comeau (Springs & Bounces in Native CSS)
+   API: --spring-lift (-2px), --spring-press-scale (0.965)
+   ========================================================================== */
+
+@layer animations {
+  .tactile-spring {
+    --spring-lift: -2px;
+    --spring-press-scale: 0.965;
+    --_ease: var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+    --_duration: var(--duration-spring, 500ms);
+
+    transition:
+      transform var(--_duration) var(--_ease),
+      box-shadow var(--duration-fast, 160ms) ease-out,
+      background-color var(--duration-fast, 160ms) ease-out,
+      border-color var(--duration-fast, 160ms) ease-out;
+    will-change: transform;
+
+    &:hover {
+      transform: translateY(var(--spring-lift));
+    }
+
+    &:active {
+      transform: translateY(1px) scale(var(--spring-press-scale));
+      transition-duration: 90ms;
+      transition-timing-function: ease-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tactile-spring {
+      transition:
+        opacity 150ms ease,
+        background-color 150ms ease;
+      &:hover,
+      &:active {
+        transform: none;
+      }
+    }
+  }
+}

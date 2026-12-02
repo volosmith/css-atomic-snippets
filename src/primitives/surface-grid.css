@@ -1,0 +1,35 @@
+/* ==========================================================================
+   [PRIMITIVES]: Technical Blueprint Grid & Lab Surface
+   Мета: Архітектурна точкова/лінійна сітка фону та карткові поверхні.
+   Джерело: Власний досвід (інспіровано технічними лабораторіями)
+   API: --grid-size (1.5rem), --grid-dot-color, --surface-bg
+   ========================================================================== */
+
+@layer primitives {
+  .surface-blueprint {
+    --grid-size: var(--space-lg, 1.5rem);
+    --grid-dot-size: 1px;
+    --grid-dot-color: var(--border-strong, rgba(255, 255, 255, 0.14));
+
+    background-image: radial-gradient(
+      circle,
+      var(--grid-dot-color) var(--grid-dot-size),
+      transparent var(--grid-dot-size)
+    );
+    background-size: var(--grid-size) var(--grid-size);
+    background-position: -0.5rem -0.5rem;
+  }
+
+  .surface-panel {
+    --surface-bg: var(--bg-surface, #13151a);
+    --surface-highlight: light-dark(
+      rgba(255, 255, 255, 0.8),
+      rgba(255, 255, 255, 0.06)
+    );
+
+    background-color: var(--surface-bg);
+    box-shadow:
+      inset 0 1px 0 0 var(--surface-highlight),
+      0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.35));
+  }
+}

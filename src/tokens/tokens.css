@@ -1,0 +1,89 @@
+/* ==========================================================================
+   [TOKENS]: Design System Tokens
+   Мета: Базова шкала відступів (rem), радіусів, кольорів light-dark() та пружин.
+   Джерело: W3C CSS Color 5 / Linear Easing / Власний стандарт
+   API: --bg-*, --ink-*, --accent-*, --space-*, --radius-*, --ease-spring
+   ========================================================================== */
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Palette (Warm Technical Paper / Deep Obsidian Lab) */
+    --bg-canvas: light-dark(#f4f3ee, #0b0c0f);
+    --bg-surface: light-dark(#ffffff, #13151a);
+    --bg-elevated: light-dark(#eceae2, #1b1e26);
+
+    --ink-primary: light-dark(#14151a, #f2f3f5);
+    --ink-secondary: light-dark(#565b69, #949ba8);
+    --ink-muted: light-dark(#838896, #636978);
+
+    --border-hairline: light-dark(
+      rgba(20, 21, 26, 0.12),
+      rgba(255, 255, 255, 0.1)
+    );
+    --border-strong: light-dark(
+      rgba(20, 21, 26, 0.24),
+      rgba(255, 255, 255, 0.22)
+    );
+
+    --accent-primary: light-dark(#4f46e5, #818cf8);
+    --accent-cyan: light-dark(#0284c7, #38bdf8);
+    --accent-amber: light-dark(#d97706, #fbbf24);
+    --accent-emerald: light-dark(#059669, #34d399);
+
+    /* Spacing Scale (rem) */
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* Radii Scale (rem) */
+    --radius-xs: 0.25rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1.25rem;
+    --radius-xl: 1.75rem;
+    --radius-pill: 9999px;
+
+    /* Typography */
+    --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Motion & Physics-Based Easing */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: linear(
+      0,
+      0.009,
+      0.035 2.1%,
+      0.141,
+      0.281 6.7%,
+      0.723 12.9%,
+      0.938 16.7%,
+      1.017,
+      1.077,
+      1.121,
+      1.149 24.3%,
+      1.159,
+      1.163,
+      1.161,
+      1.154 29.9%,
+      1.129 32.8%,
+      1.051 39.6%,
+      1.017 43.1%,
+      0.991,
+      0.977 51%,
+      0.974 53.8%,
+      0.975 57.1%,
+      0.997 69.8%,
+      1.003 76.9%,
+      1.004 83.8%,
+      1
+    );
+    --duration-fast: 160ms;
+    --duration-spring: 550ms;
+  }
+}
