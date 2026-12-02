@@ -1,44 +1,42 @@
-/* ==========================================================================
-   PRIMITIVE: Concentric Border Radius
-   Принцип: Спільний центр заокруглення для вкладених елементів.
-   ========================================================================== */
+/* Concentric border-radius primitive: aligns outer container and nested items
+   around a shared corner center. Token-aware with standalone fallbacks. */
 
 @layer primitives {
-  /* Outside-In: від картки до вкладеного елемента */
   .concentric-card {
-    --card-radius: 1.5rem;
-    --card-padding: 0.75rem;
-    --card-border: 1px;
-    --card-inner-min-radius: 0.25rem;
+    /* Reading via private vars avoids clobbering inherited custom properties.
+       Note: --card-border must include a unit (0px, not 0) or calc() invalidates. */
+    --_r-outer: var(--card-radius, var(--radius-lg, 1.5rem));
+    --_p: var(--card-padding, var(--space-sm, 0.75rem));
+    --_b: var(--card-border, 1px);
+    --_r-min: var(--card-inner-min-radius, var(--radius-xs, 0.25rem));
 
     --_inner-radius: max(
-      var(--card-inner-min-radius),
-      calc(var(--card-radius) - var(--card-padding) - var(--card-border))
+      var(--_r-min),
+      calc(var(--_r-outer) - var(--_p) - var(--_b))
     );
 
-    padding: var(--card-padding);
-    border: var(--card-border) solid currentColor;
-    border-radius: var(--card-radius);
+    padding: var(--_p);
+    border: var(--_b) solid
+      var(--card-border-color, var(--border-strong, currentColor));
+    border-radius: var(--_r-outer);
 
     & .concentric-item {
       border-radius: var(--_inner-radius);
     }
   }
 
-  /* Inside-Out: від кнопки до картки */
   .concentric-card--inside-out {
-    --item-radius: 0.75rem;
-    --card-padding: 0.75rem;
-    --card-border: 1px;
+    --_r-item: var(--item-radius, var(--radius-md, 0.75rem));
+    --_p: var(--card-padding, var(--space-sm, 0.75rem));
+    --_b: var(--card-border, 1px);
 
-    padding: var(--card-padding);
-    border: var(--card-border) solid currentColor;
-    border-radius: calc(
-      var(--item-radius) + var(--card-padding) + var(--card-border)
-    );
+    padding: var(--_p);
+    border: var(--_b) solid
+      var(--card-border-color, var(--border-strong, currentColor));
+    border-radius: calc(var(--_r-item) + var(--_p) + var(--_b));
 
     & .concentric-item {
-      border-radius: var(--item-radius);
+      border-radius: var(--_r-item);
     }
   }
 }

@@ -1,38 +1,34 @@
-/* ==========================================================================
-   [TOKENS]: Design System Tokens
-   Мета: Базова шкала відступів (rem), радіусів, кольорів light-dark() та пружин.
-   Джерело: W3C CSS Color 5 / Linear Easing / Власний стандарт
-   API: --bg-*, --ink-*, --accent-*, --space-*, --radius-*, --ease-spring
-   ========================================================================== */
+/* Design system tokens: warm light / obsidian dark palette via light-dark(),
+   rem spacing & radii scales, and native linear() spring physics. */
+
+@layer tokens, base, primitives, components, animations, utilities;
 
 @layer tokens {
   :root {
     color-scheme: light dark;
 
-    /* Palette (Warm Technical Paper / Deep Obsidian Lab) */
-    --bg-canvas: light-dark(#f4f3ee, #0b0c0f);
-    --bg-surface: light-dark(#ffffff, #13151a);
-    --bg-elevated: light-dark(#eceae2, #1b1e26);
+    --bg-canvas: light-dark(#f3ede0, #0b0c0f);
+    --bg-surface: light-dark(#fbf8ef, #13151a);
+    --bg-elevated: light-dark(#ebe3cf, #1b1e26);
 
-    --ink-primary: light-dark(#14151a, #f2f3f5);
-    --ink-secondary: light-dark(#565b69, #949ba8);
-    --ink-muted: light-dark(#838896, #636978);
+    --ink-primary: light-dark(#1f1b16, #f2f3f5);
+    --ink-secondary: light-dark(#5c5447, #949ba8);
+    --ink-muted: light-dark(#877d6d, #636978);
 
     --border-hairline: light-dark(
-      rgba(20, 21, 26, 0.12),
+      rgba(45, 36, 22, 0.13),
       rgba(255, 255, 255, 0.1)
     );
     --border-strong: light-dark(
-      rgba(20, 21, 26, 0.24),
+      rgba(45, 36, 22, 0.24),
       rgba(255, 255, 255, 0.22)
     );
 
-    --accent-primary: light-dark(#4f46e5, #818cf8);
-    --accent-cyan: light-dark(#0284c7, #38bdf8);
-    --accent-amber: light-dark(#d97706, #fbbf24);
-    --accent-emerald: light-dark(#059669, #34d399);
+    --accent-primary: light-dark(#4338ca, #818cf8);
+    --accent-cyan: light-dark(#0369a1, #38bdf8);
+    --accent-amber: light-dark(#b45309, #fbbf24);
+    --accent-emerald: light-dark(#047857, #34d399);
 
-    /* Spacing Scale (rem) */
     --space-2xs: 0.25rem;
     --space-xs: 0.5rem;
     --space-sm: 0.75rem;
@@ -41,19 +37,17 @@
     --space-xl: 2rem;
     --space-2xl: 3rem;
 
-    /* Radii Scale (rem) */
     --radius-xs: 0.25rem;
     --radius-sm: 0.5rem;
     --radius-md: 0.75rem;
-    --radius-lg: 1.25rem;
+    --radius-lg: 1.5rem;
     --radius-xl: 1.75rem;
     --radius-pill: 9999px;
 
-    /* Typography */
-    --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --font-sans: system-ui, -apple-system, sans-serif;
+    --font-display: var(--font-sans);
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    /* Motion & Physics-Based Easing */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-spring: linear(
       0,

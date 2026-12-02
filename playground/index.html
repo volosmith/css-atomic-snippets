@@ -5,564 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Atomic CSS Lab — Concentric Radius Showcase</title>
 
-    <!-- Google Fonts: Space Grotesk + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://fonts.dbn.co.ua/css/zakon-text.css" />
 
-    <!-- 1. Фіксуємо порядок каскадних шарів згідно STANDARDS.md -->
-    <style>
-      @layer tokens, base, primitives, components, animations, utilities;
-    </style>
-
-    <!-- 2. Підключаємо наші атомарні файли -->
+    <!-- tokens.css must load first to lock the canonical @layer cascade order -->
     <link rel="stylesheet" href="../src/tokens/tokens.css" />
     <link rel="stylesheet" href="../src/base/reset.css" />
     <link rel="stylesheet" href="../src/primitives/surface-grid.css" />
     <link rel="stylesheet" href="../src/primitives/bento-grid.css" />
     <link rel="stylesheet" href="../src/primitives/concentric-radius.css" />
     <link rel="stylesheet" href="../src/animations/tactile-spring.css" />
+    <link rel="stylesheet" href="./playground.css" />
 
-    <!-- 3. Локальні стилі саме для вітрини (Playground UI) -->
-    <style>
-      @layer components {
-        .lab-shell {
-          max-inline-size: 76rem;
-          margin-inline: auto;
-          padding-block: var(--space-lg) var(--space-2xl);
-          padding-inline: var(--space-md);
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-xl);
-        }
-
-        /* Top Telemetry Bar */
-        .lab-topbar {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          justify-content: space-between;
-          gap: var(--space-md);
-          padding-block-end: var(--space-md);
-          border-block-end: 1px solid var(--border-hairline);
-        }
-
-        .lab-brand {
-          display: flex;
-          align-items: center;
-          gap: var(--space-sm);
-          font-family: var(--font-mono);
-          font-size: 0.8125rem;
-          letter-spacing: 0.04em;
-          text-transform: uppercase;
-        }
-
-        .status-dot {
-          inline-size: 0.5rem;
-          block-size: 0.5rem;
-          border-radius: var(--radius-pill);
-          background: var(--accent-emerald);
-          box-shadow: 0 0 0 4px
-            color-mix(in srgb, var(--accent-emerald) 20%, transparent);
-        }
-
-        .topbar-actions {
-          display: flex;
-          align-items: center;
-          gap: var(--space-xs);
-        }
-
-        .lab-pill-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.45rem;
-          padding-block: 0.45rem;
-          padding-inline: 0.85rem;
-          border-radius: var(--radius-pill);
-          border: 1px solid var(--border-hairline);
-          background: var(--bg-surface);
-          font-family: var(--font-mono);
-          font-size: 0.75rem;
-          cursor: pointer;
-
-          &[aria-pressed="true"] {
-            border-color: var(--accent-cyan);
-            background: color-mix(
-              in srgb,
-              var(--accent-cyan) 14%,
-              var(--bg-surface)
-            );
-            color: var(--accent-cyan);
-          }
-        }
-
-        .kbd {
-          padding-inline: 0.35rem;
-          padding-block: 0.05rem;
-          border-radius: 0.25rem;
-          border: 1px solid var(--border-strong);
-          font-size: 0.6875rem;
-          opacity: 0.8;
-        }
-
-        /* Hero Editorial Header */
-        .lab-hero {
-          display: grid;
-          grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-          gap: var(--space-xl);
-          align-items: end;
-        }
-
-        @media (max-width: 56rem) {
-          .lab-hero {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        .eyebrow {
-          font-family: var(--font-mono);
-          font-size: 0.75rem;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          color: var(--accent-primary);
-          margin-block-end: var(--space-xs);
-        }
-
-        .lab-title {
-          font-size: clamp(2rem, 4.2vw, 3.25rem);
-          font-weight: 700;
-          letter-spacing: -0.03em;
-        }
-
-        .lab-subtitle {
-          color: var(--ink-secondary);
-          font-size: 1rem;
-          max-inline-size: 46ch;
-          margin-block-start: var(--space-sm);
-        }
-
-        /* Live Formula Telemetry Box (Electronics 101 / System Design vibe) */
-        .telemetry-box {
-          padding: var(--space-md);
-          border-radius: var(--radius-md);
-          border: 1px solid var(--border-hairline);
-          font-family: var(--font-mono);
-          font-size: 0.8125rem;
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-xs);
-        }
-
-        .telemetry-head {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          color: var(--ink-muted);
-          font-size: 0.7rem;
-          text-transform: uppercase;
-          letter-spacing: 0.08em;
-        }
-
-        .badge-clamped {
-          padding-inline: 0.45rem;
-          padding-block: 0.1rem;
-          border-radius: var(--radius-xs);
-          background: color-mix(in srgb, var(--accent-amber) 18%, transparent);
-          color: var(--accent-amber);
-          border: 1px solid
-            color-mix(in srgb, var(--accent-amber) 40%, transparent);
-          font-weight: 600;
-          display: none;
-
-          &.is-visible {
-            display: inline-block;
-          }
-        }
-
-        .telemetry-formula {
-          color: var(--ink-primary);
-          font-size: 0.875rem;
-          line-height: 1.6;
-          word-break: break-word;
-
-          & strong {
-            color: var(--accent-cyan);
-          }
-          & em {
-            font-style: normal;
-            color: var(--accent-emerald);
-            font-weight: 600;
-          }
-        }
-
-        /* Control Console */
-        .control-deck {
-          padding: var(--space-md);
-          border-radius: var(--radius-lg);
-          border: 1px solid var(--border-hairline);
-          display: grid;
-          grid-template-columns: auto 1fr;
-          gap: var(--space-lg);
-          align-items: center;
-        }
-
-        @media (max-width: 60rem) {
-          .control-deck {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        .mode-switch {
-          display: inline-flex;
-          padding: 0.25rem;
-          border-radius: var(--radius-md);
-          background: var(--bg-elevated);
-          border: 1px solid var(--border-hairline);
-        }
-
-        .mode-btn {
-          padding-block: 0.5rem;
-          padding-inline: 0.9rem;
-          border: none;
-          border-radius: calc(var(--radius-md) - 0.25rem);
-          background: transparent;
-          font-family: var(--font-mono);
-          font-size: 0.75rem;
-          font-weight: 500;
-          cursor: pointer;
-          color: var(--ink-secondary);
-          transition:
-            background-color 160ms ease,
-            color 160ms ease;
-
-          &[aria-pressed="true"] {
-            background: var(--bg-surface);
-            color: var(--ink-primary);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
-          }
-        }
-
-        .sliders-grid {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: var(--space-md);
-        }
-
-        @media (max-width: 48rem) {
-          .sliders-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-        }
-
-        .slider-field {
-          display: flex;
-          flex-direction: column;
-          gap: 0.35rem;
-
-          &.is-disabled {
-            opacity: 0.35;
-            pointer-events: none;
-          }
-        }
-
-        .slider-label {
-          display: flex;
-          justify-content: space-between;
-          font-family: var(--font-mono);
-          font-size: 0.72rem;
-          color: var(--ink-secondary);
-
-          & output {
-            color: var(--ink-primary);
-            font-weight: 600;
-          }
-        }
-
-        input[type="range"] {
-          accent-color: var(--accent-primary);
-          inline-size: 100%;
-          cursor: pointer;
-        }
-
-        /* Showcase Demo Cards */
-        .demo-card {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          gap: var(--space-md);
-          border-color: var(--border-strong);
-          transition:
-            border-radius 180ms ease,
-            padding 180ms ease;
-
-          & .concentric-item {
-            transition: border-radius 180ms ease;
-          }
-        }
-
-        /* Hero Visual Stage inside Card 1 */
-        .hero-stage {
-          position: relative;
-          min-block-size: 13.5rem;
-          background:
-            radial-gradient(
-              circle at 20% 20%,
-              color-mix(in srgb, var(--accent-primary) 26%, transparent),
-              transparent 60%
-            ),
-            radial-gradient(
-              circle at 85% 80%,
-              color-mix(in srgb, var(--accent-cyan) 22%, transparent),
-              transparent 55%
-            ),
-            var(--bg-elevated);
-          border: 1px solid var(--border-hairline);
-          padding: var(--space-lg);
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          overflow: hidden;
-        }
-
-        .card-tag {
-          align-self: flex-start;
-          font-family: var(--font-mono);
-          font-size: 0.7rem;
-          text-transform: uppercase;
-          letter-spacing: 0.08em;
-          padding-block: 0.25rem;
-          padding-inline: 0.6rem;
-          background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
-          border: 1px solid var(--border-hairline);
-          backdrop-filter: blur(8px);
-        }
-
-        .hero-stage-copy h2 {
-          font-size: 1.5rem;
-          letter-spacing: -0.02em;
-        }
-
-        .hero-stage-copy p {
-          color: var(--ink-secondary);
-          font-size: 0.875rem;
-          margin-block-start: 0.35rem;
-        }
-
-        .card-actions-row {
-          display: flex;
-          gap: var(--space-xs);
-        }
-
-        .btn-primary {
-          flex: 1;
-          padding-block: 0.8rem;
-          padding-inline: 1rem;
-          border: none;
-          background: var(--accent-primary);
-          color: #ffffff;
-          font-weight: 600;
-          font-size: 0.9rem;
-          cursor: pointer;
-        }
-
-        .btn-secondary {
-          padding-block: 0.8rem;
-          padding-inline: 1rem;
-          border: 1px solid var(--border-hairline);
-          background: var(--bg-elevated);
-          color: var(--ink-primary);
-          font-family: var(--font-mono);
-          font-size: 0.8rem;
-          cursor: pointer;
-        }
-
-        /* X-Ray Concentric Circles Visualizer */
-        .xray-layer {
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          opacity: 0;
-          transition: opacity 220ms ease;
-          z-index: 10;
-        }
-
-        body.xray-active .xray-layer {
-          opacity: 1;
-        }
-
-        .xray-outer-circle {
-          position: absolute;
-          inset-block-start: calc(var(--card-border, 1px) * -1);
-          inset-inline-start: calc(var(--card-border, 1px) * -1);
-          inline-size: calc(var(--xray-outer, 24px) * 2);
-          block-size: calc(var(--xray-outer, 24px) * 2);
-          border-radius: 50%;
-          border: 1.5px dashed var(--accent-cyan);
-          background: color-mix(in srgb, var(--accent-cyan) 9%, transparent);
-        }
-
-        .xray-inner-circle {
-          position: absolute;
-          inset-block-start: var(--card-padding, 0.75rem);
-          inset-inline-start: var(--card-padding, 0.75rem);
-          inline-size: calc(var(--xray-inner, 11px) * 2);
-          block-size: calc(var(--xray-inner, 11px) * 2);
-          border-radius: 50%;
-          border: 1.5px dashed var(--accent-amber);
-          background: color-mix(in srgb, var(--accent-amber) 14%, transparent);
-        }
-
-        .xray-center-dot {
-          position: absolute;
-          inset-block-start: calc(
-            var(--xray-outer, 24px) - var(--card-border, 1px)
-          );
-          inset-inline-start: calc(
-            var(--xray-outer, 24px) - var(--card-border, 1px)
-          );
-          inline-size: 8px;
-          block-size: 8px;
-          transform: translate(-50%, -50%);
-          border-radius: 50%;
-          background: var(--accent-emerald);
-          box-shadow: 0 0 0 4px
-            color-mix(in srgb, var(--accent-emerald) 30%, transparent);
-        }
-
-        /* Presets Card (Card 2) */
-        .presets-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: var(--space-xs);
-        }
-
-        .preset-tile {
-          text-align: start;
-          padding: var(--space-sm);
-          border: 1px solid var(--border-hairline);
-          background: var(--bg-elevated);
-          cursor: pointer;
-          display: flex;
-          flex-direction: column;
-          gap: 0.2rem;
-
-          & strong {
-            font-size: 0.85rem;
-            font-weight: 600;
-          }
-          & span {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            color: var(--ink-secondary);
-          }
-        }
-
-        /* Metric & Ratio Card (Card 3) */
-        .metrics-split {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: var(--space-xs);
-        }
-
-        .metric-cell {
-          padding: var(--space-sm) var(--space-md);
-          background: var(--bg-elevated);
-          border: 1px solid var(--border-hairline);
-          display: flex;
-          flex-direction: column;
-          gap: 0.15rem;
-
-          & .metric-k {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            color: var(--ink-muted);
-          }
-          & .metric-v {
-            font-family: var(--font-mono);
-            font-size: 1.35rem;
-            font-weight: 600;
-            letter-spacing: -0.03em;
-          }
-        }
-
-        /* Wide Dock / Toolbar Card (Card 4) */
-        .dock-inner {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          justify-content: space-between;
-          gap: var(--space-sm);
-        }
-
-        .dock-input-group {
-          display: flex;
-          flex: 1;
-          min-inline-size: 16rem;
-          gap: var(--space-xs);
-        }
-
-        .dock-input {
-          flex: 1;
-          padding-block: 0.65rem;
-          padding-inline: 0.9rem;
-          border: 1px solid var(--border-hairline);
-          background: var(--bg-elevated);
-          font-family: var(--font-mono);
-          font-size: 0.8rem;
-          outline: none;
-
-          &:focus {
-            border-color: var(--accent-primary);
-          }
-        }
-
-        /* Live Code Output Footer */
-        .code-panel {
-          padding: var(--space-md);
-          border-radius: var(--radius-lg);
-          border: 1px solid var(--border-hairline);
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-sm);
-        }
-
-        .code-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          font-family: var(--font-mono);
-          font-size: 0.75rem;
-          color: var(--ink-secondary);
-        }
-
-        .code-pre {
-          font-family: var(--font-mono);
-          font-size: 0.8rem;
-          line-height: 1.6;
-          padding: var(--space-md);
-          border-radius: var(--radius-sm);
-          background: var(--bg-elevated);
-          overflow-x: auto;
-          color: var(--ink-primary);
-        }
-
-        /* Container Query адаптація всередині будь-якої картки */
-        @container (max-width: 24rem) {
-          .card-actions-row {
-            flex-direction: column;
-          }
-        }
-      }
-    </style>
+    <script src="./playground.js" defer></script>
   </head>
   <body class="surface-blueprint">
     <main class="lab-shell">
-      <!-- TOP TELEMETRY BAR -->
       <header class="lab-topbar">
         <div class="lab-brand">
           <span class="status-dot" aria-hidden="true"></span>
@@ -589,7 +52,6 @@
         </div>
       </header>
 
-      <!-- EDITORIAL HERO + LIVE TELEMETRY -->
       <section class="lab-hero">
         <div>
           <p class="eyebrow">01 / Primitive · Concentric Geometry</p>
@@ -607,12 +69,11 @@
             <span id="clampBadge" class="badge-clamped">CLAMPED BY max()</span>
           </div>
           <div id="formulaReadout" class="telemetry-formula">
-            r_inner = max(0.25rem, 1.50rem - 0.75rem - 1px) = <em>0.69rem</em>
+            r_inner = max(0.25rem, 1.75rem - 0.75rem - 1px) = <em>0.94rem</em>
           </div>
         </aside>
       </section>
 
-      <!-- INTERACTIVE CONTROL CONSOLE -->
       <section
         class="control-deck surface-panel"
         aria-label="Geometry Controls"
@@ -689,14 +150,11 @@
         </div>
       </section>
 
-      <!-- ASYMMETRIC BENTO SHOWCASE (CARDS OF DIFFERENT SIZES) -->
       <section class="bento-grid" aria-label="Card Sizes Showcase">
-        <!-- CARD 1: HERO LARGE CARD WITH X-RAY VISUALIZER -->
         <article
           class="concentric-card surface-panel demo-card bento-hero js-demo-card"
           id="heroCard"
         >
-          <!-- X-Ray Visual Overlay -->
           <div class="xray-layer" aria-hidden="true">
             <div class="xray-outer-circle"></div>
             <div class="xray-inner-circle"></div>
@@ -733,7 +191,6 @@
           </div>
         </article>
 
-        <!-- CARD 2: MEDIUM PRESETS CARD -->
         <article
           class="concentric-card surface-panel demo-card bento-side js-demo-card"
         >
@@ -774,7 +231,6 @@
           </div>
         </article>
 
-        <!-- CARD 3: COMPACT TELEMETRY CARD -->
         <article
           class="concentric-card surface-panel demo-card bento-side js-demo-card"
         >
@@ -786,26 +242,19 @@
           <div class="metrics-split">
             <div class="concentric-item metric-cell">
               <span class="metric-k">Outer (r1)</span>
-              <span
-                class="metric-v"
-                id="metricOuter"
-                style="color: var(--accent-cyan)"
+              <span class="metric-v metric-v--outer" id="metricOuter"
                 >28px</span
               >
             </div>
             <div class="concentric-item metric-cell">
               <span class="metric-k">Inner (r2)</span>
-              <span
-                class="metric-v"
-                id="metricInner"
-                style="color: var(--accent-amber)"
+              <span class="metric-v metric-v--inner" id="metricInner"
                 >15px</span
               >
             </div>
           </div>
         </article>
 
-        <!-- CARD 4: WIDE HORIZONTAL DOCK / TOOLBAR CARD -->
         <article
           class="concentric-card surface-panel demo-card bento-wide js-demo-card"
         >
@@ -819,21 +268,19 @@
                 aria-label="Status message"
               />
               <button
-                class="concentric-item btn-primary tactile-spring"
-                style="flex: 0 0 auto; padding-inline: 1.25rem"
+                class="concentric-item btn-primary tactile-spring dock-reset-btn"
                 id="resetPresetBtn"
               >
                 Reset Defaults
               </button>
             </div>
-            <span class="telemetry-head" style="margin-inline-start: auto">
+            <span class="telemetry-head dock-meta">
               Size: Wide Toolbar (12 cols) · Zero Dependencies
             </span>
           </div>
         </article>
       </section>
 
-      <!-- LIVE GENERATED CSS OUTPUT -->
       <section class="code-panel surface-panel">
         <div class="code-header">
           <span>Generated Snippet Overrides (Ready to Paste)</span>
@@ -844,256 +291,5 @@
         <pre class="code-pre"><code id="generatedCode"></code></pre>
       </section>
     </main>
-
-    <script>
-      const state = {
-        mode: "outside-in",
-        radius: 1.75, // rem (r1 in outside-in, r2 in inside-out)
-        padding: 0.75, // rem
-        border: 1, // px
-        minRadius: 0.25, // rem
-        xray: true,
-        theme: window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light",
-      };
-
-      const presets = {
-        apple: {
-          mode: "outside-in",
-          radius: 1.75,
-          padding: 0.75,
-          border: 1,
-          minRadius: 0.25,
-        },
-        swiss: {
-          mode: "outside-in",
-          radius: 0.75,
-          padding: 0.375,
-          border: 1,
-          minRadius: 0.25,
-        },
-        chunky: {
-          mode: "inside-out",
-          radius: 1.25,
-          padding: 1.0,
-          border: 2,
-          minRadius: 0.25,
-        },
-        clamp: {
-          mode: "outside-in",
-          radius: 1.25,
-          padding: 1.5,
-          border: 2,
-          minRadius: 0.25,
-        },
-      };
-
-      const cards = document.querySelectorAll(".js-demo-card");
-      const heroCard = document.getElementById("heroCard");
-      const modeButtons = document.querySelectorAll(".mode-btn");
-
-      const radiusInput = document.getElementById("radiusInput");
-      const paddingInput = document.getElementById("paddingInput");
-      const borderInput = document.getElementById("borderInput");
-      const minRadiusInput = document.getElementById("minRadiusInput");
-      const minRadiusField = document.getElementById("minRadiusField");
-
-      const radiusLabel = document.getElementById("radiusLabel");
-      const radiusVal = document.getElementById("radiusVal");
-      const paddingVal = document.getElementById("paddingVal");
-      const borderVal = document.getElementById("borderVal");
-      const minRadiusVal = document.getElementById("minRadiusVal");
-
-      const formulaReadout = document.getElementById("formulaReadout");
-      const clampBadge = document.getElementById("clampBadge");
-      const metricOuter = document.getElementById("metricOuter");
-      const metricInner = document.getElementById("metricInner");
-      const generatedCode = document.getElementById("generatedCode");
-
-      const xrayToggle = document.getElementById("xrayToggle");
-      const themeToggle = document.getElementById("themeToggle");
-      const themeLabel = document.getElementById("themeLabel");
-
-      function syncUI() {
-        const rootPx =
-          parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-        const isInsideOut = state.mode === "inside-out";
-
-        // Sync inputs
-        radiusInput.value = state.radius;
-        paddingInput.value = state.padding;
-        borderInput.value = state.border;
-        minRadiusInput.value = state.minRadius;
-
-        radiusLabel.textContent = isInsideOut
-          ? "Item Radius (r2)"
-          : "Card Radius (r1)";
-        radiusVal.textContent = `${state.radius}rem`;
-        paddingVal.textContent = `${state.padding}rem`;
-        borderVal.textContent = `${state.border}px`;
-        minRadiusVal.textContent = `${state.minRadius}rem`;
-        minRadiusField.classList.toggle("is-disabled", isInsideOut);
-
-        modeButtons.forEach((btn) => {
-          btn.setAttribute(
-            "aria-pressed",
-            String(btn.dataset.mode === state.mode),
-          );
-        });
-
-        // Compute exact px values for telemetry & X-Ray overlay
-        const pPx = state.padding * rootPx;
-        const bPx = state.border;
-        let outerPx,
-          innerPx,
-          isClamped = false;
-
-        if (isInsideOut) {
-          innerPx = state.radius * rootPx;
-          outerPx = innerPx + pPx + bPx;
-        } else {
-          outerPx = state.radius * rootPx;
-          const rawInner = outerPx - pPx - bPx;
-          const minPx = state.minRadius * rootPx;
-          isClamped = rawInner < minPx;
-          innerPx = Math.max(minPx, rawInner);
-        }
-
-        const outerRem = (outerPx / rootPx).toFixed(2);
-        const innerRem = (innerPx / rootPx).toFixed(2);
-
-        // Apply classes & CSS variables to all demo cards
-        cards.forEach((card) => {
-          card.classList.toggle("concentric-card", !isInsideOut);
-          card.classList.toggle("concentric-card--inside-out", isInsideOut);
-
-          card.style.setProperty("--card-padding", `${state.padding}rem`);
-          card.style.setProperty("--card-border", `${state.border}px`);
-
-          if (isInsideOut) {
-            card.style.setProperty("--item-radius", `${state.radius}rem`);
-          } else {
-            card.style.setProperty("--card-radius", `${state.radius}rem`);
-            card.style.setProperty(
-              "--card-inner-min-radius",
-              `${state.minRadius}rem`,
-            );
-          }
-        });
-
-        // X-Ray exact circle sizes
-        heroCard.style.setProperty("--xray-outer", `${outerPx}px`);
-        heroCard.style.setProperty("--xray-inner", `${innerPx}px`);
-
-        // Telemetry readout
-        clampBadge.classList.toggle("is-visible", isClamped);
-        metricOuter.textContent = `${Math.round(outerPx)}px`;
-        metricInner.textContent = `${Math.round(innerPx)}px`;
-
-        if (isInsideOut) {
-          formulaReadout.innerHTML = `r_outer = <strong>${state.radius}rem</strong> + ${state.padding}rem + ${state.border}px = <em>${outerRem}rem (${Math.round(outerPx)}px)</em>`;
-        } else {
-          formulaReadout.innerHTML = `r_inner = max(${state.minRadius}rem, <strong>${state.radius}rem</strong> - ${state.padding}rem - ${state.border}px) = <em>${innerRem}rem (${Math.round(innerPx)}px)</em>`;
-        }
-
-        // Live copyable CSS snippet
-        generatedCode.textContent = isInsideOut
-          ? `.my-card {\n  --item-radius: ${state.radius}rem;\n  --card-padding: ${state.padding}rem;\n  --card-border: ${state.border}px;\n}`
-          : `.my-card {\n  --card-radius: ${state.radius}rem;\n  --card-padding: ${state.padding}rem;\n  --card-border: ${state.border}px;\n  --card-inner-min-radius: ${state.minRadius}rem;\n}`;
-
-        // Theme & X-Ray
-        document.body.classList.toggle("xray-active", state.xray);
-        xrayToggle.setAttribute("aria-pressed", String(state.xray));
-        document.documentElement.style.colorScheme = state.theme;
-        themeLabel.textContent = state.theme === "dark" ? "☾ Dark" : "☀ Light";
-      }
-
-      // Event Listeners
-      modeButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.mode = btn.dataset.mode;
-          syncUI();
-        });
-      });
-
-      radiusInput.addEventListener("input", (e) => {
-        state.radius = parseFloat(e.target.value);
-        syncUI();
-      });
-      paddingInput.addEventListener("input", (e) => {
-        state.padding = parseFloat(e.target.value);
-        syncUI();
-      });
-      borderInput.addEventListener("input", (e) => {
-        state.border = parseFloat(e.target.value);
-        syncUI();
-      });
-      minRadiusInput.addEventListener("input", (e) => {
-        state.minRadius = parseFloat(e.target.value);
-        syncUI();
-      });
-
-      document.querySelectorAll("[data-preset]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          Object.assign(state, presets[btn.dataset.preset]);
-          syncUI();
-        });
-      });
-
-      document.getElementById("stressTestBtn").addEventListener("click", () => {
-        Object.assign(state, presets.clamp);
-        state.xray = true;
-        syncUI();
-      });
-
-      document
-        .getElementById("resetPresetBtn")
-        .addEventListener("click", () => {
-          Object.assign(state, presets.apple);
-          syncUI();
-        });
-
-      xrayToggle.addEventListener("click", () => {
-        state.xray = !state.xray;
-        syncUI();
-      });
-
-      themeToggle.addEventListener("click", () => {
-        state.theme = state.theme === "dark" ? "light" : "dark";
-        syncUI();
-      });
-
-      async function copySnippet(triggerBtn) {
-        await navigator.clipboard.writeText(generatedCode.textContent);
-        const original = triggerBtn.textContent;
-        triggerBtn.textContent = "✓ Скопійовано!";
-        setTimeout(() => {
-          triggerBtn.textContent = original;
-        }, 1400);
-      }
-
-      document
-        .getElementById("copyCodeBtn")
-        .addEventListener("click", (e) => copySnippet(e.currentTarget));
-      document
-        .getElementById("copyBtnHero")
-        .addEventListener("click", (e) => copySnippet(e.currentTarget));
-
-      // Keyboard shortcuts (System Design / Electronics 101 feel)
-      window.addEventListener("keydown", (e) => {
-        if (e.target.matches("input, textarea")) return;
-        if (e.key.toLowerCase() === "x") {
-          state.xray = !state.xray;
-          syncUI();
-        }
-        if (e.key.toLowerCase() === "t") {
-          state.theme = state.theme === "dark" ? "light" : "dark";
-          syncUI();
-        }
-      });
-
-      syncUI();
-    </script>
   </body>
 </html>
