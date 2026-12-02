@@ -7,24 +7,25 @@
   :root {
     color-scheme: light dark;
 
-    --bg-canvas: light-dark(#f3ede0, #0b0c0f);
-    --bg-surface: light-dark(#fbf8ef, #13151a);
-    --bg-elevated: light-dark(#ebe3cf, #1b1e26);
+    --bg-canvas: light-dark(#efe3c8, #0b0c0f);
+    --bg-surface: light-dark(#faf4e3, #13151a);
+    --bg-elevated: light-dark(#e5d6b6, #1b1e26);
 
-    --ink-primary: light-dark(#1f1b16, #f2f3f5);
-    --ink-secondary: light-dark(#5c5447, #949ba8);
-    --ink-muted: light-dark(#877d6d, #636978);
+    --ink-primary: light-dark(#231c14, #f2f3f5);
+    --ink-secondary: light-dark(#5f5242, #949ba8);
+    --ink-muted: light-dark(#8a7a64, #636978);
 
     --border-hairline: light-dark(
-      rgba(45, 36, 22, 0.13),
+      rgba(74, 52, 22, 0.14),
       rgba(255, 255, 255, 0.1)
     );
     --border-strong: light-dark(
-      rgba(45, 36, 22, 0.24),
+      rgba(74, 52, 22, 0.26),
       rgba(255, 255, 255, 0.22)
     );
 
-    --accent-primary: light-dark(#4338ca, #818cf8);
+    --accent-primary: light-dark(#231c14, #f2f3f5);
+    --accent-primary-ink: light-dark(#faf4e3, #0b0c0f);
     --accent-cyan: light-dark(#0369a1, #38bdf8);
     --accent-amber: light-dark(#b45309, #fbbf24);
     --accent-emerald: light-dark(#047857, #34d399);

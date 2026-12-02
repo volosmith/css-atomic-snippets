@@ -16,6 +16,7 @@
     <!-- tokens.css must load first to lock the canonical @layer cascade order -->
     <link rel="stylesheet" href="../src/tokens/tokens.css" />
     <link rel="stylesheet" href="../src/base/reset.css" />
+    <link rel="stylesheet" href="../src/primitives/scroll-backdrop-3d.css" />
     <link rel="stylesheet" href="../src/primitives/surface-grid.css" />
     <link rel="stylesheet" href="../src/primitives/bento-grid.css" />
     <link rel="stylesheet" href="../src/primitives/concentric-radius.css" />
@@ -24,7 +25,12 @@
 
     <script src="./playground.js" defer></script>
   </head>
-  <body class="surface-blueprint">
+  <body>
+    <div
+      id="backdropStage"
+      class="scroll-backdrop scroll-backdrop--astrolabe"
+      aria-hidden="true"
+    ></div>
     <main class="lab-shell">
       <header class="lab-topbar">
         <div class="lab-brand">
@@ -49,6 +55,13 @@
             <span id="themeLabel">◐ Theme</span>
             <span class="kbd">T</span>
           </button>
+          <button
+            id="backdropToggle"
+            class="lab-pill-btn lab-pill-btn--neutral tactile-spring"
+          >
+            <span id="backdropLabel">◇ 3D: Astrolabe</span>
+            <span class="kbd">B</span>
+          </button>
         </div>
       </header>
 
@@ -57,9 +70,8 @@
           <p class="eyebrow">01 / Primitive · Concentric Geometry</p>
           <h1 class="lab-title">Concentric Border Radius</h1>
           <p class="lab-subtitle">
-            Вкладені елементи ділять спільний центр кола заокруглення. Крути
-            параметри нижче — усі картки різного розміру перебудовуються в
-            реальному часі на чистому CSS.
+            Nested elements share a single corner center. Adjust the parameters
+            below — every card size recalculates live in pure CSS.
           </p>
         </div>
 
@@ -162,15 +174,13 @@
           </div>
 
           <div class="concentric-item hero-stage">
-            <span class="concentric-item card-tag"
-              >Size: Large Hero (7 cols × 2 rows)</span
-            >
+            <span class="card-tag">Geometry Stage</span>
             <div class="hero-stage-copy">
-              <h2>Спільний центр у кожному куті</h2>
+              <h2>Shared center in every corner</h2>
               <p>
-                Увімкни <strong>X-Ray</strong> (клавіша <code>X</code>), щоб
-                побачити, як пунктирні кола зовнішньої картки (синій) та
-                вкладеного блоку (бурштиновий) сходяться в одній зеленій точці.
+                Toggle <strong>X-Ray</strong> (key <code>X</code>) to inspect
+                how the outer card arc (cyan) and nested surface (amber)
+                converge on one center point.
               </p>
             </div>
           </div>
@@ -180,7 +190,7 @@
               class="concentric-item btn-primary tactile-spring"
               id="copyBtnHero"
             >
-              Скопіювати CSS-змінні
+              Copy CSS Variables
             </button>
             <button
               class="concentric-item btn-secondary tactile-spring"
@@ -195,8 +205,8 @@
           class="concentric-card surface-panel demo-card bento-side js-demo-card"
         >
           <div class="telemetry-head">
-            <span>Size: Medium · Quick Presets</span>
-            <span>5 cols</span>
+            <span>Quick Presets</span>
+            <span>4 profiles</span>
           </div>
 
           <div class="presets-grid">
@@ -205,52 +215,62 @@
               data-preset="apple"
             >
               <strong>Soft Hardware</strong>
-              <span>r: 1.75rem · p: 0.75rem</span>
+              <span>r1: 1.75rem · p: 0.75rem</span>
             </button>
             <button
               class="concentric-item preset-tile tactile-spring"
               data-preset="swiss"
             >
               <strong>Swiss Compact</strong>
-              <span>r: 0.75rem · p: 0.375rem</span>
+              <span>r1: 0.75rem · p: 0.375rem</span>
             </button>
             <button
               class="concentric-item preset-tile tactile-spring"
               data-preset="chunky"
             >
               <strong>Chunky Pill</strong>
-              <span>r: 2.5rem · p: 1.0rem</span>
+              <span>r2: 1.25rem · p: 1.0rem</span>
             </button>
             <button
               class="concentric-item preset-tile tactile-spring"
               data-preset="clamp"
             >
               <strong>Clamp Edge</strong>
-              <span>r: 1.25rem · p: 1.5rem</span>
+              <span>r1: 1.25rem · p: 1.5rem</span>
             </button>
           </div>
         </article>
 
         <article
           class="concentric-card surface-panel demo-card bento-side js-demo-card"
+          id="abCompare"
         >
           <div class="telemetry-head">
-            <span>Size: Compact · Computed Radii</span>
-            <span>5 cols</span>
+            <span>Optical Comparison</span>
+            <span>Corner Zoom</span>
           </div>
 
-          <div class="metrics-split">
-            <div class="concentric-item metric-cell">
-              <span class="metric-k">Outer (r1)</span>
-              <span class="metric-v metric-v--outer" id="metricOuter"
-                >28px</span
-              >
+          <div class="ab-compare">
+            <div class="concentric-item ab-tile">
+              <span class="ab-label ab-label--naive">Naive · r2 = r1</span>
+              <div class="ab-stage">
+                <div class="ab-corner">
+                  <div class="ab-corner-inner ab-corner-inner--naive"></div>
+                </div>
+              </div>
             </div>
-            <div class="concentric-item metric-cell">
-              <span class="metric-k">Inner (r2)</span>
-              <span class="metric-v metric-v--inner" id="metricInner"
-                >15px</span
+
+            <div class="concentric-item ab-tile">
+              <span class="ab-label ab-label--concentric"
+                >Concentric · calc()</span
               >
+              <div class="ab-stage">
+                <div class="ab-corner">
+                  <div
+                    class="ab-corner-inner ab-corner-inner--concentric"
+                  ></div>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -263,7 +283,7 @@
               <input
                 type="text"
                 class="concentric-item dock-input"
-                value="npm i — не потрібен. Copy-Paste First."
+                value="Zero runtime dependencies. Copy-paste ready."
                 readonly
                 aria-label="Status message"
               />
@@ -274,9 +294,7 @@
                 Reset Defaults
               </button>
             </div>
-            <span class="telemetry-head dock-meta">
-              Size: Wide Toolbar (12 cols) · Zero Dependencies
-            </span>
+            <span class="telemetry-head dock-meta">Toolbar · Pure CSS</span>
           </div>
         </article>
       </section>

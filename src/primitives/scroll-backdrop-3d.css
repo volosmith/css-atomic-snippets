@@ -1,0 +1,169 @@
+/* Scroll-driven 3D background primitives powered by native CSS scroll timelines.
+   Zero JS listeners; transforms stay on the GPU compositor thread. */
+
+@layer primitives {
+  .scroll-backdrop {
+    --backdrop-line: var(--border-hairline, rgba(74, 52, 22, 0.14));
+    --backdrop-accent: var(--accent-amber, #b45309);
+    --backdrop-grid: 3rem;
+
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: clip;
+    perspective: 950px;
+    transform-style: preserve-3d;
+  }
+
+  /* Variant 1: Tilted architectural drafting plane */
+  .scroll-backdrop--horizon::before {
+    content: "";
+    position: absolute;
+    inset: -35% -25%;
+    background-image:
+      linear-gradient(to right, var(--backdrop-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--backdrop-line) 1px, transparent 1px);
+    background-size: var(--backdrop-grid) var(--backdrop-grid);
+    mask-image: radial-gradient(
+      ellipse 75% 65% at 50% 45%,
+      #000 25%,
+      transparent 80%
+    );
+    transform: rotateX(58deg) rotateZ(-6deg) translateY(-6%);
+    will-change: transform;
+  }
+
+  /* Variant 2: Dual-depth isometric parallax strata */
+  .scroll-backdrop--strata::before,
+  .scroll-backdrop--strata::after {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    mask-image: radial-gradient(circle at 50% 50%, #000 20%, transparent 75%);
+    will-change: transform;
+  }
+
+  .scroll-backdrop--strata::before {
+    background-image: radial-gradient(
+      circle,
+      var(--backdrop-line) 1.25px,
+      transparent 1.25px
+    );
+    background-size: 2rem 2rem;
+    transform: rotateX(48deg) rotateZ(-16deg) translateZ(-120px) translateY(0%);
+  }
+
+  .scroll-backdrop--strata::after {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--backdrop-accent) 12%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--backdrop-accent) 12%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 5rem 5rem;
+    transform: rotateX(52deg) rotateZ(-12deg) translateZ(-30px) translateY(0%);
+  }
+
+  /* Variant 3: Concentric 3D astrolabe rings + warm ambient tilt */
+  .scroll-backdrop--astrolabe::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    background:
+      radial-gradient(
+        circle at 72% 24%,
+        color-mix(in srgb, var(--backdrop-accent) 16%, transparent),
+        transparent 42%
+      ),
+      repeating-radial-gradient(
+        circle at 72% 28%,
+        transparent 0,
+        transparent calc(4.5rem - 1px),
+        var(--backdrop-line) calc(4.5rem - 1px),
+        var(--backdrop-line) 4.5rem
+      );
+    mask-image: radial-gradient(
+      ellipse 85% 80% at 65% 35%,
+      #000 20%,
+      transparent 78%
+    );
+    transform: rotateX(52deg) rotateY(-12deg) rotateZ(0deg);
+    will-change: transform;
+  }
+
+  /* Guard prevents unsupported browsers from running keyframes as time-based loops.
+     animation-timeline must follow the animation shorthand or it resets to auto. */
+  @supports (animation-timeline: scroll()) {
+    .scroll-backdrop--horizon::before {
+      animation: backdrop-horizon-drift linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .scroll-backdrop--strata::before {
+      animation: backdrop-strata-far linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .scroll-backdrop--strata::after {
+      animation: backdrop-strata-near linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .scroll-backdrop--astrolabe::before {
+      animation: backdrop-astrolabe-precess linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @keyframes backdrop-horizon-drift {
+    from {
+      transform: rotateX(58deg) rotateZ(-6deg) translateY(-6%) translateZ(0px);
+    }
+    to {
+      transform: rotateX(48deg) rotateZ(-2deg) translateY(10%) translateZ(45px);
+    }
+  }
+
+  @keyframes backdrop-strata-far {
+    from {
+      transform: rotateX(48deg) rotateZ(-16deg) translateZ(-120px)
+        translateY(-4%);
+    }
+    to {
+      transform: rotateX(44deg) rotateZ(-11deg) translateZ(-120px)
+        translateY(8%);
+    }
+  }
+
+  @keyframes backdrop-strata-near {
+    from {
+      transform: rotateX(52deg) rotateZ(-12deg) translateZ(-30px)
+        translateY(-8%);
+    }
+    to {
+      transform: rotateX(45deg) rotateZ(-18deg) translateZ(20px) translateY(16%);
+    }
+  }
+
+  @keyframes backdrop-astrolabe-precess {
+    from {
+      transform: rotateX(54deg) rotateY(-14deg) rotateZ(-8deg) scale(1.05);
+    }
+    to {
+      transform: rotateX(42deg) rotateY(8deg) rotateZ(18deg) scale(1.12);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-backdrop::before,
+    .scroll-backdrop::after {
+      animation: none !important;
+    }
+  }
+}
