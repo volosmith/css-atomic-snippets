@@ -1,0 +1,44 @@
+/* ==========================================================================
+   PRIMITIVE: Concentric Border Radius
+   Принцип: Спільний центр заокруглення для вкладених елементів.
+   ========================================================================== */
+
+@layer primitives {
+  /* Outside-In: від картки до вкладеного елемента */
+  .concentric-card {
+    --card-radius: 1.5rem;
+    --card-padding: 0.75rem;
+    --card-border: 1px;
+    --card-inner-min-radius: 0.25rem;
+
+    --_inner-radius: max(
+      var(--card-inner-min-radius),
+      calc(var(--card-radius) - var(--card-padding) - var(--card-border))
+    );
+
+    padding: var(--card-padding);
+    border: var(--card-border) solid currentColor;
+    border-radius: var(--card-radius);
+
+    & .concentric-item {
+      border-radius: var(--_inner-radius);
+    }
+  }
+
+  /* Inside-Out: від кнопки до картки */
+  .concentric-card--inside-out {
+    --item-radius: 0.75rem;
+    --card-padding: 0.75rem;
+    --card-border: 1px;
+
+    padding: var(--card-padding);
+    border: var(--card-border) solid currentColor;
+    border-radius: calc(
+      var(--item-radius) + var(--card-padding) + var(--card-border)
+    );
+
+    & .concentric-item {
+      border-radius: var(--item-radius);
+    }
+  }
+}
